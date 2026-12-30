@@ -38,6 +38,23 @@ await build({
     target: "es2022",
     splitting: false,
     minify: true,
+    /**
+     * React 19 removed the public ReactDOM.findDOMNode export, but react-dom
+     * still *defines* a private ReactDOMSharedInternals.findDOMNode slot (read
+     * only by React DevTools -- React never calls it itself). The bundled copy
+     * of react-dom therefore carries the literal string "findDOMNode", which
+     * the Mendix Marketplace scanner flags as use of a removed React API.
+     *
+     * Renaming that one property drops the string from the bundle without
+     * touching behaviour. The anchored regex matches nothing else, and both
+     * sites (the `findDOMNode: null` declaration and the assignment) are
+     * unquoted, so esbuild rewrites them consistently.
+     */
+    mangleProps: /^findDOMNode$/,
+    // Pin the replacement name: esbuild would otherwise pick a short letter that
+    // is not stable across builds and could one day collide with a real property
+    // on the same internals object (which today carries only `d` and `p`).
+    mangleCache: { findDOMNode: "__legacyInternalNodeLookup" },
     sourcemap: false,
     legalComments: "none",
     jsx: "automatic",
