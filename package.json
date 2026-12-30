@@ -1,7 +1,7 @@
 {
   "name": "docxeditor",
   "widgetName": "DocXEditor",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Edit Microsoft Word (.docx) documents in Mendix, powered by docx-editor.dev",
   "copyright": "Lowcodeconnect 2026 ",
   "author": "Chris de Gelder",
@@ -26,7 +26,7 @@
     "release": "npm run build:engine && pluggable-widgets-tools release:web && node scripts/postbuild.mjs"
   },
   "devDependencies": {
-    "@mendix/pluggable-widgets-tools": "^11.8.0",
+    "@mendix/pluggable-widgets-tools": "^11.12.1",
     "@types/big.js": "^6.0.2",
     "adm-zip": "^0.5.16",
     "esbuild": "^0.25.0"
@@ -39,15 +39,17 @@
     "yjs": "^13.6.0"
   },
   "resolutions": {
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0"
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "parse5": "8.1.1"
   },
   "overrides": {
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0"
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "parse5": "8.1.1"
   }
 }
